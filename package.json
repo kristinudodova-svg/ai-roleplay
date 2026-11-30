@@ -1,8 +1,14 @@
 {
-  "name": "ai-roleplay",
-  "version": "1.0.0",
+  "name": "mirrors-roleplay",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=18" }
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "check": "node --check src/server.js && node --check src/character-service.js && node --check src/rate-limit.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
 }

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <title>Миры — ИИ-ролевые игры</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <button class="brand" data-view="catalog" aria-label="Перейти в каталог">
+        <span class="brand-mark">✦</span><span>Миры</span>
+      </button>
+
+      <button class="primary create-button" id="createCharacterButton">＋ Создать персонажа</button>
+
+      <nav class="navigation" aria-label="Основная навигация">
+        <span class="nav-label">Навигация</span>
+        <button class="nav-item active" data-view="catalog"><span>⌂</span> Каталог</button>
+        <button class="nav-item" data-view="chats"><span>◫</span> Мои диалоги</button>
+        <button class="nav-item" data-view="favorites"><span>♡</span> Избранное</button>
+      </nav>
+
+      <button class="sidebar-profile" id="sidebarProfileButton">
+        <span class="mini-avatar" id="sidebarAvatar">Я</span>
+        <span class="profile-copy"><strong id="sidebarName">Мой профиль</strong><small>Настройки аккаунта</small></span>
+      </button>
+    </aside>
+
+    <main class="main-content">
+      <section class="catalog-view" id="catalogView">
+        <header class="page-header">
+          <div><p class="eyebrow">Ваш миры</p><h1 id="catalogTitle">Выберите персонажа</h1></header>
+          <div class="header-actions">
+            <label class="search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Поиск персонажа"></label>
+            <button class="icon-button mobile-create" id="mobileCreateButton" aria-label="Создать персонажа">＋</button>
+          </div>
+        </header>
+        <div class="filter-row" id="genreFilters"></div>
+        <div class="character-grid" id="characterGrid"></div>
+        <div class="empty-state hidden" id="catalogEmpty"><span>◇</span><h2>Ничего не найдено</h2><p>Измените фильтр или создайте нового персонажа.</p></div>
+      </section>
+
+      <section class="chat-view" id="chatView" aria-label="Чат с персонажем">
+        <aside class="chat-character-panel" id="chatCharacterPanel"></aside>
+        <div class="chat-panel">
+          <header class="chat-header">
+            <button class="back-button" id="backButton" aria-label="Вернуться">←</button>
+            <div><strong id="chatName"></strong><span class="status"><i></i> персонаж активен</span></div>
+            <button class="icon-button" id="clearChatButton" title="Очистить диалог">↻</button>
+          </header>
+          <div class="messages" id="messages" aria-live="polite"></div>
+          <form class="composer" id="composer">
+            <textarea id="messageInput" rows="1" maxlength="2000" placeholder="Напишите реплику..." required></textarea>
+            <button class="send-button" id="sendButton" type="submit" aria-label="Отправить">➤</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="modal" id="characterModal">
+    <form class="modal-card" id="characterForm">
+      <header class="modal-header"><div><p class="eyebrow">Новая история</p><h2>Создать персонажа</h2></div><button class="close-button" type="button" data-close="characterModal">×</button></header>
+      <div class="form-grid">
+        <label class="field"><span>Имя персонажа</span><input name="name" maxlength="60" required placeholder="Например: Лира"></label>
+        <label class="field"><span>Жанр</span><select name="genre"><option>Фэнтези</option><option>Детектив</option><option>Научная фантастика</option><option>Современная драма</option><option>Романтика</option><option>Ужасы</option></select></label>
+        <label class="field field-wide"><span>Краткое описание</span><input name="tagline" maxlength="140" required placeholder="За что известен этот персонаж?"></label>
+        <label class="field field-wide"><span>Характер и манера общения</span><textarea name="personality" maxlength="1000" required placeholder="Как персонаж говорит, думает и реагирует?"></textarea></label>
+        <label class="field field-wide"><span>История персонажа</span><textarea name="history" maxlength="3000" required placeholder="Прошлое, мотивация, тайны и цели..."></textarea></label>
+        <label class="field field-wide"><span>Начальная сцена</span><textarea name="scene" maxlength="3000" required placeholder="Место, время, конфликт и действия персонажа..."></textarea></label>
+        <label class="field field-wide"><span>Изображение</span><input name="image" type="file" accept="image/jpeg,image/png,image/webp"><span class="image-preview" id="characterPreview">Нет изображения</span></label>
+      </div>
+      <footer class="modal-actions"><button class="secondary-button" type="button" data-close="characterModal">Отмена</button><button class="primary" type="submit">Создать персонажа</button></footer>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="profileModal">
+    <form class="modal-card compact" id="profileForm">
+      <header class="modal-header"><div><p class="eyebrow">Ваш аккаунт</p><h2>Профиль</h2></div><button class="close-button" type="button" data-close="profileModal">×</button></header>
+      <label class="field"><span>Имя</span><input id="profileNameInput" name="name" maxlength="60" placeholder="Как к вам обращаться?"></label>
+      <label class="field"><span>О себе</span><textarea id="profileBioInput" name="bio" maxlength="500" placeholder="Интересы, роль или сведения для персонажей"></textarea></label>
+      <label class="field"><span>Аватар</span><input id="profileImageInput" type="file" accept="image/jpeg,image/png,image/webp"><span class="image-preview" id="profilePreview">Нет изображения</span></label>
+      <footer class="modal-actions"><button class="secondary-button" type="button" data-close="profileModal">Отмена</button><button class="primary" type="submit">Сохранить</button></footer>
+    </form>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+</body>
+</html>
