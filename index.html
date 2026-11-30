@@ -1,105 +1,39 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Миры — ИИ-ролевые игры</title>
-  <style>
-    :root{--bg:#09090b;--panel:#111114;--panel2:#18181b;--text:#fafafa;--muted:#a1a1aa;--violet:#9d65f5;--line:#27272a}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
-    .layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}aside{border-right:1px solid var(--line);padding:20px}main{padding:28px;min-height:100vh}
-    .logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;margin-bottom:24px}.mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#b987ff,#7040c9);display:grid;place-items:center}
-    button{font:inherit;cursor:pointer}.primary{border:0;border-radius:11px;background:var(--violet);color:white;font-weight:700;height:44px;padding:0 16px}.secondary{border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:white;height:40px;padding:0 13px}.nav-label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:24px 8px 8px}.nav{display:block;width:100%;border:0;border-radius:9px;background:transparent;color:white;text-align:left;padding:10px 12px}
-    .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.header h1{margin:0;font-size:28px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
-    .card{overflow:hidden;border:1px solid var(--line);border-radius:17px;background:var(--panel)}.avatar{height:190px;background:linear-gradient(145deg,#31245f,#8c5b9b);background-size:cover;background-position:center;display:grid;place-items:center;font-size:72px}.body{padding:14px}.body h3{margin:0 0 5px}.muted{color:var(--muted);font-size:13px}.card-actions{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px}.card-actions button{width:100%}
-    .modal{position:fixed;inset:0;z-index:10;display:none;place-items:center;padding:20px;background:#000c}.modal.open{display:grid}.panel{width:min(660px,100%);max-height:92vh;overflow:auto;border:1px solid var(--line);border-radius:18px;background:#121216;padding:22px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}.field.full{grid-column:1/-1}label{font-size:13px;font-weight:700}input,textarea,select{width:100%;border:1px solid #303036;border-radius:9px;background:#09090b;color:white;padding:11px;font:inherit;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--violet)}textarea{min-height:90px;resize:vertical}.preview{height:170px;border:1px dashed #4a4a52;border-radius:12px;display:grid;place-items:center;overflow:hidden}.preview img{width:100%;height:100%;object-fit:cover}.actions{display:flex;justify-content:flex-end;gap:10px}
-    .chat{display:none;height:calc(100vh - 56px);grid-template-columns:260px 1fr;gap:18px}.chat.active{display:grid}.chat-side,.chat-panel{border:1px solid var(--line);border-radius:17px;background:var(--panel)}.chat-side{padding:16px}.chat-avatar{height:180px;border-radius:13px;background-size:cover;background-position:center;display:grid;place-items:center;font-size:68px}.chat-side h2{margin:12px 0 4px}.chat-panel{display:grid;grid-template-rows:64px 1fr auto;overflow:hidden}.chat-header{display:flex;align-items:center;border-bottom:1px solid var(--line);padding:0 16px}.back{border:0;background:transparent;color:var(--muted);margin-right:10px}.messages{overflow-y:auto;padding:22px}.message{max-width:72%;margin-bottom:12px;padding:12px 14px;border-radius:14px;line-height:1.5}.bot{background:var(--panel2);border-bottom-left-radius:4px}.user{margin-left:auto;background:#7136d4;border-bottom-right-radius:4px}.composer{display:flex;gap:10px;padding:14px;border-top:1px solid var(--line)}.composer input{flex:1}.send{width:46px;height:46px;border:0;border-radius:11px;background:var(--violet);color:white;font-size:18px}
-    @media(max-width:760px){.layout{grid-template-columns:1fr}aside{display:none}main{padding:16px}.chat{grid-template-columns:1fr;height:calc(100vh - 32px)}.chat-side{display:none}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.message{max-width:88%}}
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Миры — ИИ-ролевые игры</title>
+<style>
+:root{--bg:#09090b;--panel:#111114;--panel2:#18181b;--text:#fafafa;--muted:#a1a1aa;--violet:#9d65f5;--line:#27272a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px Inter,Arial,sans-serif}.layout{display:grid;grid-template-columns:250px 1fr;min-height:100vh}aside{border-right:1px solid var(--line);padding:20px}main{padding:28px;min-height:100vh}.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;margin-bottom:24px}.mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#b987ff,#7040c9);display:grid;place-items:center}button{font:inherit;cursor:pointer}.primary{border:0;border-radius:11px;background:var(--violet);color:white;font-weight:700;min-height:42px;padding:0 15px}.secondary{border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:white;min-height:40px;padding:0 13px}.nav-label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:24px 8px 8px}.nav{display:block;width:100%;border:0;border-radius:9px;background:transparent;color:white;text-align:left;padding:10px 12px}.header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}.header h1{margin:0;font-size:28px}.profile-button{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:white;padding:6px 12px 6px 6px}.profile-avatar{width:36px;height:36px;border-radius:50%;background:#7544bd center/cover;display:grid;place-items:center;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}.card{overflow:hidden;border:1px solid var(--line);border-radius:17px;background:var(--panel)}.avatar{height:190px;background:linear-gradient(145deg,#31245f,#8c5b9b) center/cover;display:grid;place-items:center;font-size:72px}.body{padding:14px}.body h3{margin:0 0 5px}.muted{color:var(--muted);font-size:13px}.card-actions{display:flex;gap:8px;margin-top:12px}.card-actions button{flex:1}.modal{position:fixed;inset:0;z-index:10;display:none;place-items:center;padding:20px;background:#000c}.modal.open{display:grid}.panel{width:min(660px,100%);max-height:92vh;overflow:auto;border:1px solid var(--line);border-radius:18px;background:#121216;padding:22px}.panel h2{margin-top:0}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}.field.full{grid-column:1/-1}label{font-size:13px;font-weight:700}input,textarea,select{width:100%;border:1px solid #303036;border-radius:9px;background:#09090b;color:white;padding:11px;font:inherit;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--violet)}textarea{min-height:90px;resize:vertical}.preview{height:160px;border:1px dashed #4a4a52;border-radius:12px;display:grid;place-items:center;overflow:hidden}.preview img{width:100%;height:100%;object-fit:cover}.actions{display:flex;justify-content:flex-end;gap:10px}.chat{display:none;height:calc(100vh - 56px);grid-template-columns:250px 1fr;gap:18px}.chat.active{display:grid}.chat-side,.chat-panel{border:1px solid var(--line);border-radius:17px;background:var(--panel)}.chat-side{padding:16px}.chat-avatar{height:180px;border-radius:13px;background:linear-gradient(145deg,#31245f,#8c5b9b) center/cover;display:grid;place-items:center;font-size:68px}.chat-side h2{margin:12px 0 4px}.chat-panel{display:grid;grid-template-rows:64px 1fr auto;overflow:hidden}.chat-header{display:flex;align-items:center;border-bottom:1px solid var(--line);padding:0 16px}.back{border:0;background:transparent;color:var(--muted);margin-right:10px}.messages{overflow-y:auto;padding:22px}.message{max-width:75%;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:12px;padding:12px 14px;border-radius:14px;line-height:1.5}.bot{background:var(--panel2);border-bottom-left-radius:4px}.user{margin-left:auto;background:#7136d4;border-bottom-right-radius:4px}.composer{display:flex;gap:10px;padding:14px;border-top:1px solid var(--line)}.composer input{flex:1}.send{width:46px;height:46px;border:0;border-radius:11px;background:var(--violet);color:white;font-size:18px}.send:disabled{opacity:.5;cursor:wait}.hint{color:var(--muted);font-size:12px;line-height:1.5;margin-top:20px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}aside{display:none}main{padding:16px}.chat{grid-template-columns:1fr;height:calc(100vh - 32px)}.chat-side{display:none}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.message{max-width:90%}.header h1{font-size:23px}}
+</style>
 </head>
-<body>
-<div class="layout">
-  <aside>
-    <div class="logo"><span class="mark">✦</span> Миры</div>
-    <button class="primary" style="width:100%" id="createButton">＋ Создать бота</button>
-    <div class="nav-label">Навигация</div>
-    <button class="nav" id="catalogButton">⌂ Каталог персонажей</button>
-  </aside>
-  <main>
-    <section id="catalogView">
-      <div class="header"><h1>Мои персонажи</h1><button class="primary" id="createButtonMobile">＋ Создать бота</button></div>
-      <div class="grid" id="grid"></div>
-    </section>
-    <section class="chat" id="chatView">
-      <div class="chat-side" id="chatSide"></div>
-      <div class="chat-panel">
-        <div class="chat-header"><button class="back" id="backButton">← Назад</button><strong id="chatName"></strong></div>
-        <div class="messages" id="messages"></div>
-        <form class="composer" id="composer"><input id="messageInput" placeholder="Напишите реплику..." autocomplete="off"><button class="send" type="submit">➤</button></form>
-      </div>
-    </section>
-  </main>
-</div>
-<div class="modal" id="modal"><form class="panel" id="characterForm">
-  <h2>Новый ИИ-персонаж</h2>
-  <div class="form-grid">
-    <div class="field"><label for="name">Имя персонажа</label><input id="name" name="name" required placeholder="Например: Лира"></div>
-    <div class="field"><label for="genre">Жанр</label><select id="genre" name="genre"><option>Фэнтези</option><option>Детектив</option><option>Научная фантастика</option><option>Современная драма</option><option>Аниме-романтика</option></select></div>
-    <div class="field full"><label for="personality">Характер и манера общения</label><textarea id="personality" name="personality" required placeholder="Хладнокровная, дерзкая, заботится о спутниках..."></textarea></div>
-    <div class="field full"><label for="history">История персонажа</label><textarea id="history" name="history" required placeholder="Прошлое, мотивация, тайны персонажа..."></textarea></div>
-    <div class="field full"><label for="scene">Начальная сцена ролевой игры</label><textarea id="scene" name="scene" required placeholder="Где происходят события и что делает персонаж..."></textarea></div>
-    <div class="field full"><label for="image">Изображение персонажа</label><input id="image" name="image" type="file" accept="image/*"><div class="preview" id="preview">Нет изображения</div></div>
-  </div>
-  <div class="actions"><button type="button" class="secondary" id="cancelButton">Отмена</button><button class="primary" type="submit">Создать и сохранить</button></div>
-</form></div>
+<body><div class="layout"><aside><div class="logo"><span class="mark">✦</span> Миры</div><button class="primary" style="width:100%" id="createButton">＋ Создать бота</button><div class="nav-label">Навигация</div><button class="nav" id="catalogButton">⌂ Каталог персонажей</button><p class="hint">Профиль и персонажи пока сохраняются только в этом браузере.</p></aside><main>
+<section id="catalogView"><div class="header"><h1>Мои персонажи</h1><div style="display:flex;gap:10px;align-items:center"><button class="primary" id="createButtonMobile">＋ Создать бота</button><button class="profile-button" id="profileButton"><span class="profile-avatar" id="profileAvatar">Я</span><span id="profileName">Мой профиль</span></button></div></div><div class="grid" id="grid"></div></section>
+<section class="chat" id="chatView"><div class="chat-side" id="chatSide"></div><div class="chat-panel"><div class="chat-header"><button class="back" id="backButton">← Назад</button><strong id="chatName"></strong></div><div class="messages" id="messages"></div><form class="composer" id="composer"><input id="messageInput" placeholder="Напишите реплику..." autocomplete="off" required><button class="send" id="sendButton" type="submit" aria-label="Отправить">➤</button></form></div></section>
+</main></div>
+<div class="modal" id="modal"><form class="panel" id="characterForm"><h2>Новый ИИ-персонаж</h2><div class="form-grid"><div class="field"><label for="name">Имя персонажа</label><input id="name" name="name" required placeholder="Например: Лира"></div><div class="field"><label for="genre">Жанр</label><select id="genre" name="genre"><option>Фэнтези</option><option>Детектив</option><option>Научная фантастика</option><option>Современная драма</option><option>Аниме-романтика</option></select></div><div class="field full"><label for="personality">Характер и манера общения</label><textarea id="personality" name="personality" required placeholder="Хладнокровная, дерзкая, заботится о спутниках..."></textarea></div><div class="field full"><label for="history">История персонажа</label><textarea id="history" name="history" required placeholder="Прошлое, мотивация, тайны персонажа..."></textarea></div><div class="field full"><label for="scene">Начальная сцена ролевой игры</label><textarea id="scene" name="scene" required placeholder="Где происходят события и что делает персонаж..."></textarea></div><div class="field full"><label for="image">Изображение персонажа</label><input id="image" name="image" type="file" accept="image/*"><div class="preview" id="preview">Нет изображения</div></div></div><div class="actions"><button type="button" class="secondary" id="cancelButton">Отмена</button><button class="primary" type="submit">Создать и сохранить</button></div></form></div>
+<div class="modal" id="profileModal"><form class="panel" id="profileForm"><h2>Профиль пользователя</h2><div class="field"><label for="userName">Как к вам обращаться</label><input id="userName" name="userName" maxlength="60" placeholder="Ваше имя"></div><div class="field"><label for="userBio">О себе (необязательно)</label><textarea id="userBio" name="userBio" maxlength="500" placeholder="Интересы, роль или детали, которые ботам важно знать"></textarea></div><div class="field"><label for="userImage">Аватар профиля</label><input id="userImage" type="file" accept="image/*"><div class="preview" id="profilePreview">Нет изображения</div></div><div class="actions"><button type="button" class="secondary" id="closeProfile">Отмена</button><button class="primary" type="submit">Сохранить профиль</button></div></form></div>
 <script>
-const modal=document.querySelector('#modal');
-const form=document.querySelector('#characterForm');
-const grid=document.querySelector('#grid');
-const preview=document.querySelector('#preview');
-let imageData='';
-let characters=[];
-try{characters=JSON.parse(localStorage.getItem('ai-characters')||'[]')}catch(e){characters=[]}
-const builtins=[
- {id:'e1',name:'Эльвира',genre:'Тёмное фэнтези',personality:'Тайная, мудрая и осторожная',history:'Лесная магичка, охраняющая древний перевал',scene:'Ночь опустилась над перевалом. Эльвира пристально смотрит на незнакомца.',image:''},
- {id:'a1',name:'Алекс',genre:'Городской детектив',personality:'Сдержанный, наблюдательный, остроумный',history:'Бывший следователь, ведущий своё расследование',scene:'Алекс кладёт на стол исписанную уликами папку.',image:''}
-];
-function openModal(){modal.classList.add('open')}
-function closeModal(){modal.classList.remove('open')}
-document.querySelector('#createButton').onclick=openModal;
-document.querySelector('#createButtonMobile').onclick=openModal;
-document.querySelector('#cancelButton').onclick=closeModal;
-modal.onclick=e=>{if(e.target===modal)closeModal()};
-document.querySelector('#image').onchange=e=>{
- const file=e.target.files[0];if(!file)return;
- const reader=new FileReader();reader.onload=()=>{imageData=reader.result;preview.innerHTML='<img src="'+imageData+'" alt="Предпросмотр">'};reader.readAsDataURL(file)
-};
-form.onsubmit=e=>{
- e.preventDefault();const data=new FormData(form);
- const character={id:Date.now().toString(),name:data.get('name').trim(),genre:data.get('genre'),personality:data.get('personality').trim(),history:data.get('history').trim(),scene:data.get('scene').trim(),image:imageData};
- characters.push(character);
- try{localStorage.setItem('ai-characters',JSON.stringify(characters))}catch(error){alert('Изображение слишком большое для локального хранения. Выберите файл меньшего размера.')}
- form.reset();imageData='';preview.textContent='Нет изображения';closeModal();render()
-};
-function escapeHtml(value){const el=document.createElement('div');el.textContent=value||'';return el.innerHTML}
-function allCharacters(){return [...builtins,...characters]}
-function render(){grid.innerHTML=allCharacters().map(c=>{
- const avatar=c.image?'style="background-image:url(\''+c.image+'\')"':'';
- const emoji=c.image?'':'✦';
- const remove=c.id.length===13?'<button class="secondary" onclick="removeCharacter(\''+c.id+'\')">Удалить</button>':'';
- return '<article class="card"><div class="avatar" '+avatar+'>'+emoji+'</div><div class="body"><h3>'+escapeHtml(c.name)+'</h3><div class="muted">'+escapeHtml(c.genre)+'</div><div class="card-actions"><button class="primary" onclick="startChat(\''+c.id+'\')">Начать ролевую игру</button>'+remove+'</div></div></article>'
- }).join('')}
-function removeCharacter(id){if(confirm('Удалить этого персонажа?')){characters=characters.filter(c=>c.id!==id);localStorage.setItem('ai-characters',JSON.stringify(characters));render()}}
-function showCatalog(){document.querySelector('#chatView').classList.remove('active');document.querySelector('#catalogView').style.display='block'}
-document.querySelector('#catalogButton').onclick=showCatalog;document.querySelector('#backButton').onclick=showCatalog;
-let active=null;
-function startChat(id){active=allCharacters().find(c=>c.id===id);if(!active)return;document.querySelector('#catalogView').style.display='none';document.querySelector('#chatView').classList.add('active');document.querySelector('#chatName').textContent=active.name;
- const side=document.querySelector('#chatSide');const avatar=active.image?'style="background-image:url(\''+active.image+'\')"':'';side.innerHTML='<div class="chat-avatar" '+avatar+'>'+ (active.image?'':'✦')+'</div><h2>'+escapeHtml(active.name)+'</h2><p class="muted">'+escapeHtml(active.genre)+'</p><p class="muted">'+escapeHtml(active.personality)+'</p>';document.querySelector('#messages').innerHTML='<div class="message bot">'+escapeHtml(active.scene)+'</div>'}
-document.querySelector('#composer').onsubmit=e=>{
- e.preventDefault();const input=document.querySelector('#messageInput');const text=input.value.trim();if(!text||!active)return;const messages=document.querySelector('#messages');messages.insertAdjacentHTML('beforeend','<div class="message user">'+escapeHtml(text)+'</div>');input.value='';
- setTimeout(()=>{messages.insertAdjacentHTML('beforeend','<div class="message bot">'+escapeHtml('«'+active.name+'» реагирует на ваш ход: '+text.substring(0,80)+'…')+'</div>');messages.scrollTop=messages.scrollHeight},500)
-};
-render();
-</script>
-</body>
-</html>
+const $=s=>document.querySelector(s), modal=$('#modal'),form=$('#characterForm'),grid=$('#grid'),preview=$('#preview');
+let imageData='',profileImage='',active=null,busy=false;
+let characters=[];try{characters=JSON.parse(localStorage.getItem('ai-characters')||'[]')}catch{}
+let profile={name:'',bio:'',image:''};try{profile=Object.assign(profile,JSON.parse(localStorage.getItem('ai-profile')||'{}'))}catch{}
+const builtins=[{id:'e1',name:'Эльвира',genre:'Тёмное фэнтези',personality:'Таинственная, мудрая и осторожная',history:'Лесная магичка, охраняющая древний перевал.',scene:'Ночь опустилась над перевалом. Эльвира останавливается и пристально смотрит на вас: «Что привело тебя в мой лес?»',image:''},{id:'a1',name:'Алекс',genre:'Городской детектив',personality:'Сдержанный, наблюдательный и остроумный',history:'Бывший следователь, который ведёт собственное расследование.',scene:'Алекс кладёт на стол папку с уликами: «Хорошо, что ты пришёл. Мне нужна помощь с этим делом».',image:''}];
+function esc(v){const e=document.createElement('span');e.textContent=v||'';return e.innerHTML}function allCharacters(){return [...builtins,...characters]}function saveCharacters(){try{localStorage.setItem('ai-characters',JSON.stringify(characters));return true}catch{return false}}
+function setImagePreview(target,value,empty){target.innerHTML=value?'<img src="'+value+'" alt="Предпросмотр">':empty}
+function readImage(file,callback){if(!file)return; if(file.size>1500000){alert('Изображение больше 1.5 МБ. Выберите файл поменьше.');return}const r=new FileReader();r.onload=()=>callback(r.result);r.readAsDataURL(file)}
+function openModal(){modal.classList.add('open')}function closeModal(){modal.classList.remove('open')}$('#createButton').onclick=openModal;$('#createButtonMobile').onclick=openModal;$('#cancelButton').onclick=closeModal;modal.onclick=e=>{if(e.target===modal)closeModal()};
+$('#image').onchange=e=>readImage(e.target.files[0],value=>{imageData=value;setImagePreview(preview,value,'Нет изображения')});
+form.onsubmit=e=>{e.preventDefault();const d=new FormData(form);characters.push({id:Date.now().toString(),name:d.get('name').trim(),genre:d.get('genre'),personality:d.get('personality').trim(),history:d.get('history').trim(),scene:d.get('scene').trim(),image:imageData});if(!saveCharacters()){characters.pop();alert('Не удалось сохранить. Возможно, хранилище браузера заполнено. Уменьшите изображение.');return}form.reset();imageData='';setImagePreview(preview,'','Нет изображения');closeModal();render()};
+function renderProfile(){const name=profile.name||'Мой профиль';$('#profileName').textContent=name;const a=$('#profileAvatar');a.textContent=profile.image?'':(name==='Мой профиль'?'Я':name.trim()[0].toUpperCase());a.style.backgroundImage=profile.image?'url("'+profile.image+'")':''}
+$('#profileButton').onclick=()=>{$('#userName').value=profile.name||'';$('#userBio').value=profile.bio||'';profileImage=profile.image||'';setImagePreview($('#profilePreview'),profileImage,'Нет изображения');$('#profileModal').classList.add('open')};$('#closeProfile').onclick=()=>$('#profileModal').classList.remove('open');$('#profileModal').onclick=e=>{if(e.target===$('#profileModal'))$('#profileModal').classList.remove('open')};$('#userImage').onchange=e=>readImage(e.target.files[0],value=>{profileImage=value;setImagePreview($('#profilePreview'),value,'Нет изображения')});
+$('#profileForm').onsubmit=e=>{e.preventDefault();profile={name:$('#userName').value.trim(),bio:$('#userBio').value.trim(),image:profileImage};try{localStorage.setItem('ai-profile',JSON.stringify(profile))}catch{alert('Не удалось сохранить профиль. Попробуйте изображение поменьше.');return}renderProfile();$('#profileModal').classList.remove('open')};
+function render(){grid.innerHTML=allCharacters().map(c=>{const style=c.image?'style="background-image:url('+JSON.stringify(c.image)+')"':'';const remove=characters.some(x=>x.id===c.id)?'<button class="secondary" onclick="removeCharacter('+JSON.stringify(c.id)+')">Удалить</button>':'';return '<article class="card"><div class="avatar" '+style+'>'+(c.image?'':'✦')+'</div><div class="body"><h3>'+esc(c.name)+'</h3><div class="muted">'+esc(c.genre)+'</div><div class="card-actions"><button class="primary" onclick="startChat('+JSON.stringify(c.id)+')">Играть</button>'+remove+'</div></div></article>'}).join('')}
+function removeCharacter(id){if(confirm('Удалить этого персонажа?')){characters=characters.filter(c=>c.id!==id);saveCharacters();render()}}
+function showCatalog(){$('#chatView').classList.remove('active');$('#catalogView').style.display='block';active=null}$('#catalogButton').onclick=showCatalog;$('#backButton').onclick=showCatalog;
+function startChat(id){active=allCharacters().find(c=>c.id===id);if(!active)return;$('#catalogView').style.display='none';$('#chatView').classList.add('active');$('#chatName').textContent=active.name;const style=active.image?'style="background-image:url('+JSON.stringify(active.image)+')"':'';$('#chatSide').innerHTML='<div class="chat-avatar" '+style+'>'+(active.image?'':'✦')+'</div><h2>'+esc(active.name)+'</h2><p class="muted">'+esc(active.genre)+'</p><p class="muted">'+esc(active.personality)+'</p>';const key='ai-chat-'+id;let history=[];try{history=JSON.parse(localStorage.getItem(key)||'[]')}catch{};$('#messages').innerHTML=history.length?history.map(m=>'<div class="message '+(m.role==='user'?'user':'bot')+'">'+esc(m.content)+'</div>').join(''):'<div class="message bot">'+esc(active.scene)+'</div>';if(!history.length)try{localStorage.setItem(key,JSON.stringify([{role:'assistant',content:active.scene}]))}catch{};$('#messages').scrollTop=$('#messages').scrollHeight}
+function appendMessage(role,content){const node=document.createElement('div');node.className='message '+(role==='user'?'user':'bot');node.textContent=content;$('#messages').appendChild(node);$('#messages').scrollTop=$('#messages').scrollHeight}
+$('#composer').onsubmit=async e=>{e.preventDefault();const input=$('#messageInput'),text=input.value.trim();if(!text||!active||busy)return;const character=active;const key='ai-chat-'+character.id;let history=[];try{history=JSON.parse(localStorage.getItem(key)||'[]')}catch{};history.push({role:'user',content:text});input.value='';appendMessage('user',text);busy=true;$('#sendButton').disabled=true;const wait=document.createElement('div');wait.className='message bot';wait.textContent=character.name+' печатает…';wait.id='typing';$('#messages').appendChild(wait);$('#messages').scrollTop=$('#messages').scrollHeight;
+try{const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({character:{name:character.name,genre:character.genre,personality:character.personality,history:character.history,scene:character.scene},profile:{name:profile.name,bio:profile.bio},messages:history.slice(-24)})});const data=await response.json();if(!response.ok)throw new Error(data.error||'Ошибка сервера');const reply=(data.reply||'').trim();if(!reply)throw new Error('ИИ вернул пустой ответ');$('#typing')?.remove();appendMessage('assistant',reply);history.push({role:'assistant',content:reply});try{localStorage.setItem(key,JSON.stringify(history))}catch{}}catch(error){$('#typing')?.remove();appendMessage('assistant','Не удалось получить ответ от ИИ: '+error.message+' Проверьте запуск сервера и настройку API-ключа.');history.pop();try{localStorage.setItem(key,JSON.stringify(history))}catch{}}finally{busy=false;$('#sendButton').disabled=false;input.focus()}};
+render();renderProfile();
+</script></body></html>
